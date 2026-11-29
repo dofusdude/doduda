@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"sync"
@@ -17,8 +18,12 @@ import (
 	"github.com/spf13/viper"
 )
 
+// version is the release tag, set at build time by goreleaser (-X main.version).
+// Local builds report "dev".
+var version = "dev"
+
 var (
-	DodudaVersion     = "v0.8.0-beta.4"
+	DodudaVersion     = releaseVersion(version)
 	DodudaShort       = "doduda - Dofus data CLI"
 	DodudaLong        = "CLI for Dofus asset downloading and unpacking."
 	DodudaVersionHelp = DodudaShort + "\n" + DodudaVersion + "\nhttps://github.com/dofusdude/doduda"
@@ -529,4 +534,17 @@ func rootCommand(ccmd *cobra.Command, args []string) {
 	if err != nil {
 		log.Fatal(err.Error())
 	}
+}
+
+// releaseVersion returns the version stamped by goreleaser, else the module
+// version Go records for "go install ...@vX" and "go build" in a git checkout,
+// else "dev".
+func releaseVersion(v string) string {
+	if v != "dev" && v != "" {
+		return "v" + strings.TrimPrefix(v, "v")
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return "dev"
 }
