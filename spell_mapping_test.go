@@ -254,3 +254,14 @@ func TestMonsterDropRatesSupportsBothFormats(t *testing.T) {
 		t.Fatalf("unexpected array rates: %#v", current)
 	}
 }
+
+func TestComparisonsAcceptNotEquals(t *testing.T) {
+	mask := mapTargetMask("C,*Ct33276!2", nil, nil, nil, map[string]mapping.LangDictUnity{})
+	if len(mask.Conditions) != 1 || mask.Conditions[0].Comparison == nil || mask.Conditions[0].Comparison.Operator != "not_equals" || mask.Conditions[0].Comparison.Value != 2 {
+		t.Fatalf("unexpected not-equals mask: %#v", mask.Conditions)
+	}
+	triggers := mapTriggers("CTT33276!0|EC:!2:A", nil, nil, nil, nil, map[string]mapping.LangDictUnity{})
+	if len(triggers.Events) != 2 || triggers.Events[0].Comparison.Operator != "not_equals" || triggers.Events[1].Operator != "not_equals" {
+		t.Fatalf("unexpected not-equals triggers: %#v", triggers.Events)
+	}
+}

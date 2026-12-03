@@ -103,7 +103,7 @@ var targetConditionNames = map[string]targetConditionDefinition{
 }
 
 // prefix, then an optional single value or {a,b,...} set, then an optional comparison (Ct33276<3).
-var targetTokenPattern = regexp.MustCompile(`^([A-Za-z]+?)(?:(-?\d+)|\{(-?\d+(?:,-?\d+)*)\})?(?:(<=|>=|=|<|>)(-?\d+))?$`)
+var targetTokenPattern = regexp.MustCompile(`^([A-Za-z]+?)(?:(-?\d+)|\{(-?\d+(?:,-?\d+)*)\})?(?:(<=|>=|=|!|<|>)(-?\d+))?$`)
 
 // splitTargetMask splits on commas that are not inside a {...} value set.
 func splitTargetMask(raw string) []string {
@@ -266,8 +266,8 @@ var triggerNames = map[string][2]string{
 }
 
 var parameterizedTrigger = regexp.MustCompile(`^(EACT|EON|EOFF|TR|CTI|CTD)(\d+)$`)
-var spellCounterTrigger = regexp.MustCompile(`^CTT(\d+)(<=|>=|=|<|>)(-?\d+)$`)
-var effectCountTrigger = regexp.MustCompile(`^EC:(<=|>=|=|<|>)(\d+):(.+)$`)
+var spellCounterTrigger = regexp.MustCompile(`^CTT(\d+)(<=|>=|=|!|<|>)(-?\d+)$`)
+var effectCountTrigger = regexp.MustCompile(`^EC:(<=|>=|=|!|<|>)(\d+):(.+)$`)
 
 func mapTriggers(raw string, states map[int]rawSpellState, monsters map[int]rawMonster, breeds map[int]rawBreed, spells map[int]rawSpell, languages map[string]mapping.LangDictUnity) mappedTriggers {
 	result := mappedTriggers{Raw: raw, Logic: "any", Events: []mappedTrigger{}}
@@ -356,6 +356,8 @@ func comparisonOperatorName(operator string) string {
 		return "less_than_or_equal"
 	case ">=":
 		return "greater_than_or_equal"
+	case "!":
+		return "not_equals"
 	default:
 		panic(fmt.Sprintf("unmapped comparison operator %q", operator))
 	}
