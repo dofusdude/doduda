@@ -537,5 +537,7 @@
     "[!] Expérience x% (hors arènes)",
     "[!] Transforme des caractéristiques offensives d'un élément vers l'élément",
     "[!] Transforme des caractéristiques défensives d'un élément vers un autre élément au choix",
-    "[!] Transforme les caractéristiques élémentaires offensives vers la Puissance"
+    "[!] Transforme les caractéristiques élémentaires offensives vers la Puissance",
+    "Dracorune not possible",
+    "Experience x% (excluding arenas)"
 ]
