@@ -18,7 +18,7 @@ require (
 	github.com/ulikunitz/xz v0.5.17
 	github.com/xhhuango/json v1.19.0
 	github.com/xypwn/filediver v0.7.58
-	golang.org/x/image v0.40.0
+	golang.org/x/image v0.41.0
 )
 
 require (
