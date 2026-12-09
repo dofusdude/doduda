@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"image"
 	"image/png"
+	"math"
 	"os"
 	"path/filepath"
 	"sort"
@@ -17,6 +18,7 @@ import (
 	"github.com/dofusdude/ankabuffer"
 	"github.com/dofusdude/doduda/ui"
 	"github.com/dofusdude/doduda/unpack"
+	"golang.org/x/image/draw"
 )
 
 func unpackD2pFolder(title string, inPath string, outPath string, headless bool) {
@@ -136,14 +138,21 @@ func cleanImages(dir string, resolution *int) error {
 			return nil // probably not a png, don't care
 		}
 
-		// hard filter for resolution
+		// hard filter for resolution: near-size square icons are fitted, the rest removed
 		if resolution != nil {
 			if img.Width != *resolution || img.Height != *resolution {
-				err = os.Remove(path)
-				if err != nil {
-					return err
+				if nearIconSize(img.Width, img.Height, *resolution) {
+					if err := fitIcon(path, *resolution); err != nil {
+						return err
+					}
+					img.Width, img.Height = *resolution, *resolution
+				} else {
+					err = os.Remove(path)
+					if err != nil {
+						return err
+					}
+					return nil
 				}
-				return nil
 			}
 		}
 
@@ -967,4 +976,45 @@ func DownloadImagesLauncher(hashJson *ankabuffer.Manifest, bin int, maxConcurren
 	default:
 		return errors.New("unsupported version: " + strconv.Itoa(version))
 	}
+}
+
+// nearIconSize reports whether a square image is within 20% of the target size.
+// Some icons ship slightly off-size (e.g. 124 or 148 px in the 128 px bundle);
+// sprites that are not square or far off are unrelated assets and get removed.
+func nearIconSize(width, height, target int) bool {
+	if width != height || target <= 0 {
+		return false
+	}
+	return math.Abs(float64(width-target)) <= 0.2*float64(target)
+}
+
+// fitIcon rewrites the PNG at path as a target x target icon: smaller images are
+// centered on a transparent canvas to stay sharp, larger ones are scaled down.
+func fitIcon(path string, target int) error {
+	file, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	src, err := png.Decode(file)
+	file.Close()
+	if err != nil {
+		return err
+	}
+	dst := image.NewNRGBA(image.Rect(0, 0, target, target))
+	bounds := src.Bounds()
+	if bounds.Dx() <= target {
+		offset := image.Pt((target-bounds.Dx())/2, (target-bounds.Dy())/2)
+		draw.Draw(dst, bounds.Sub(bounds.Min).Add(offset), src, bounds.Min, draw.Src)
+	} else {
+		draw.CatmullRom.Scale(dst, dst.Bounds(), src, bounds, draw.Src, nil)
+	}
+	out, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	if err := png.Encode(out, dst); err != nil {
+		out.Close()
+		return err
+	}
+	return out.Close()
 }

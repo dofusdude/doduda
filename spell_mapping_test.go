@@ -265,3 +265,10 @@ func TestComparisonsAcceptNotEquals(t *testing.T) {
 		t.Fatalf("unexpected not-equals triggers: %#v", triggers.Events)
 	}
 }
+
+func TestMapTargetMaskParsesLowercaseCounter(t *testing.T) {
+	mask := mapTargetMask("C,*ct33408", nil, nil, nil, map[string]mapping.LangDictUnity{})
+	if len(mask.Conditions) != 1 || mask.Conditions[0].Code != "ct33408" || mask.Conditions[0].Name != "" || *mask.Conditions[0].Value != 33408 {
+		t.Fatalf("unexpected ct condition: %#v", mask.Conditions)
+	}
+}

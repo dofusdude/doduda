@@ -98,8 +98,8 @@ var targetConditionNames = map[string]targetConditionDefinition{
 	"Sce": {"scenario_entities", "entities controlled by the fight scenario", "equals", ""},
 	// Codes whose meaning is not confirmed are published with their code, values
 	// and comparison only. A name and description are added once the meaning is
-	// known, so names never have to change. (3.8: Ct, HCH, hch, ICH, ich; 3.8.5: at)
-	"Ct": {}, "HCH": {}, "hch": {}, "ICH": {}, "ich": {}, "at": {},
+	// known, so names never have to change. (3.8: Ct, HCH, hch, ICH, ich; 3.8.5: at; 3.8.2.5 main: ct)
+	"Ct": {}, "ct": {}, "HCH": {}, "hch": {}, "ICH": {}, "ich": {}, "at": {},
 }
 
 // prefix, then an optional single value or {a,b,...} set, then an optional comparison (Ct33276<3).
