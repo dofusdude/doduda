@@ -539,5 +539,15 @@
     "[!] Transforme des caractéristiques défensives d'un élément vers un autre élément au choix",
     "[!] Transforme les caractéristiques élémentaires offensives vers la Puissance",
     "Dracorune not possible",
-    "Experience x% (excluding arenas)"
+    "Experience x% (excluding arenas)",
+    "Love Gauge + (Max)",
+    "Maturity Gauge + (Max)",
+    "Serenity Loss Gauge + (Max)",
+    "Mount Experience Gauge + (Max)",
+    "Endurance Gauge + (Max)",
+    "Serenity Gain Gauge + (Max)",
+    "Converts offensive characteristics from one element to the element",
+    "Draconic: prevents the use of smithmagic, transcendence and draconic runes",
+    "Converts defensive characteristics from one element to another element of your choice",
+    "Converts the offensive elemental characteristics to Power"
 ]
