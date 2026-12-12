@@ -18,7 +18,7 @@ import (
 )
 
 var (
-	DodudaVersion     = "v0.7.6"
+	DodudaVersion     = "v0.7.7"
 	DodudaShort       = "doduda - Dofus data CLI"
 	DodudaLong        = "CLI for Dofus asset downloading and unpacking."
 	DodudaVersionHelp = DodudaShort + "\n" + DodudaVersion + "\nhttps://github.com/dofusdude/doduda"
