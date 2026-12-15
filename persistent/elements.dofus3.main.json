@@ -549,5 +549,6 @@
     "Converts offensive characteristics from one element to the element",
     "Draconic: prevents the use of smithmagic, transcendence and draconic runes",
     "Converts defensive characteristics from one element to another element of your choice",
-    "Converts the offensive elemental characteristics to Power"
+    "Converts the offensive elemental characteristics to Power",
+    "Draconic: prevents the use of smithmagic runes, transcendence runes and draconic runes"
 ]
